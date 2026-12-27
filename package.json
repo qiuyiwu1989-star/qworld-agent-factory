@@ -1,0 +1,25 @@
+{
+  "name": "qworld-agent-factory",
+  "version": "0.1.0",
+  "description": "A local-first 3D workbench for agent handoffs, artifact review and human feedback.",
+  "private": true,
+  "type": "module",
+  "repository": "github:qiuyiwu1989-star/qworld-agent-factory",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build && npm test",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.52.0",
+    "prettier": "3.5.3"
+  }
+}

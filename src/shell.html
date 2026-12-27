@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>QWorld Agent Factory · 数字工场</title>
+    <style>
+      __CSS__
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#stage"><i>Q</i>QWorld <sup>工场</sup></a>
+      <nav>
+        <a id="history" href="#stage">交接现场</a
+        ><a id="local" href="#files">本机成果盘</a>
+      </nav>
+      <button id="about">数据来源　↗</button>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small id="tag"></small>
+          <h1></h1>
+        </div>
+        <div id="switch"></div>
+      </div>
+      <div class="grid">
+        <section class="room">
+          <div class="cap">
+            <span id="signal"></span><button id="reset">视角复位　⟲</button>
+          </div>
+          <div class="stage">
+            <div id="bubble"></div>
+            <canvas aria-label="可拖动旋转的 3D 交接工位"></canvas>
+            <div id="fallback" hidden></div>
+            <div id="names"></div>
+          </div>
+          <div id="controls"></div>
+        </section>
+        <aside id="details"></aside>
+      </div>
+      <footer><span id="note"></span><button id="extra"></button></footer>
+    </main>
+    <dialog>
+      <div class="cap">
+        <h2 id="modalTitle"></h2>
+        <button id="close">关闭　×</button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <input
+      type="file"
+      id="pick"
+      hidden
+      multiple
+      accept=".md,.txt,.html,.pdf,.csv,.json"
+    />
+    <script>
+      __JS__
+    </script>
+  </body>
+</html>

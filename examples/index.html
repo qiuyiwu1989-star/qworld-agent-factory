@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>星港导览</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: radial-gradient(ellipse at 74% 35%, #24467b, transparent 55%), #0d1931;
+        font:
+          16px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+      main {
+        width: min(94%, 850px);
+        padding: 40px 16px;
+      }
+      small {
+        color: #8fead4;
+        letter-spacing: 2px;
+      }
+      h1 {
+        font-size: clamp(28px, 6vw, 56px);
+        letter-spacing: -1px;
+        line-height: 1.1;
+        margin: 0.4em 0 1em;
+      }
+      button {
+        font: inherit;
+        font-size: 14px;
+        background: none;
+        padding: 10px 17px;
+        color: white;
+        border: 1px solid #6584a9;
+        border-radius: 24px;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: #95f5db;
+        color: #142e40;
+        border-color: transparent;
+      }
+      svg {
+        width: 100%;
+        margin: 25px 0 15px;
+      }
+      path {
+        fill: none;
+        stroke: #88efda;
+        stroke-width: 5;
+        stroke-linecap: round;
+      }
+      circle {
+        fill: white;
+        stroke: #12203a;
+        stroke-width: 6;
+      }
+      text {
+        fill: white;
+        font-size: 24px;
+        font-weight: 550;
+      }
+      p {
+        color: #c5d9f0;
+      }
+      strong {
+        color: #9ff6dc;
+        font-size: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>STARPORT　 /　虚构导览样稿</small>
+      <h1>从云港出发，去看星海。</h1>
+      <button id="short" aria-pressed="true">轻松漫游</button>
+      <button id="long" aria-pressed="false">完整路线</button>
+      <svg role="img" aria-label="星港路线图" viewBox="0 0 740 265">
+        <path id="path" d="M70 174 L330 70 L669 160" />
+        <g>
+          <circle cx="70" cy="174" r="15" />
+          <text x="40" y="225">云港</text>
+        </g>
+        <g>
+          <circle cx="330" cy="70" r="15" />
+          <text x="294" y="36">光塔</text>
+        </g>
+        <g id="extra" opacity=".26">
+          <circle cx="455" cy="203" r="15" />
+          <text x="419" y="250">月桥</text>
+        </g>
+        <g>
+          <circle cx="669" cy="160" r="15" />
+          <text x="636" y="209">星湾</text>
+        </g>
+      </svg>
+      <div aria-live="polite">
+        <strong id="time">18 分钟</strong>
+        <p id="route">云港 → 光塔 → 星湾</p>
+      </div>
+    </main>
+    <script>
+      for (const b of document.querySelectorAll('button'))
+        b.onclick = () => {
+          const full = b.id === 'long'
+          document.getElementById('time').textContent = full ? '32 分钟' : '18 分钟'
+          document.getElementById('route').textContent = full
+            ? '云港 → 光塔 → 月桥 → 星湾'
+            : '云港 → 光塔 → 星湾'
+          document.getElementById('extra').setAttribute('opacity', full ? '1' : '.26')
+          document
+            .getElementById('path')
+            .setAttribute(
+              'd',
+              full ? 'M70 174 L330 70 L455 203 L669 160' : 'M70 174 L330 70 L669 160',
+            )
+          for (const item of document.querySelectorAll('button'))
+            item.setAttribute('aria-pressed', String(item === b))
+        }
+    </script>
+  </body>
+</html>
